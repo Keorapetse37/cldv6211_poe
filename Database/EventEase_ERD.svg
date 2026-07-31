@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1040" height="560" fill="#ffffff"/>
+<text x="520" y="38" font-size="24" font-weight="bold" text-anchor="middle" fill="#1f2a44">EventEase - Entity Relationship Diagram</text>
+
+<!-- VENUE -->
+<g>
+<rect x="60" y="90" width="240" height="200" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="2"/>
+<rect x="60" y="90" width="240" height="34" rx="8" fill="#3b5b92"/>
+<text x="180" y="113" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">Venue</text>
+<text x="76" y="150" font-size="14" fill="#1f2a44" font-weight="bold">PK  VenueId (int)</text>
+<text x="76" y="176" font-size="14" fill="#1f2a44">VenueName (nvarchar)</text>
+<text x="76" y="202" font-size="14" fill="#1f2a44">Location (nvarchar)</text>
+<text x="76" y="228" font-size="14" fill="#1f2a44">Capacity (int)</text>
+<text x="76" y="254" font-size="14" fill="#1f2a44">ImageUrl (nvarchar)</text>
+</g>
+
+<!-- BOOKING (center) -->
+<g>
+<rect x="400" y="200" width="240" height="180" rx="8" fill="#fdf1e7" stroke="#c47a2c" stroke-width="2"/>
+<rect x="400" y="200" width="240" height="34" rx="8" fill="#c47a2c"/>
+<text x="520" y="223" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">Booking</text>
+<text x="416" y="260" font-size="14" fill="#1f2a44" font-weight="bold">PK  BookingId (int)</text>
+<text x="416" y="286" font-size="14" fill="#1f2a44">FK  VenueId (int)</text>
+<text x="416" y="312" font-size="14" fill="#1f2a44">FK  EventId (int)</text>
+<text x="416" y="338" font-size="14" fill="#1f2a44">BookingDate (datetime)</text>
+</g>
+
+<!-- EVENT -->
+<g>
+<rect x="740" y="90" width="240" height="200" rx="8" fill="#eaf6ee" stroke="#3c8a55" stroke-width="2"/>
+<rect x="740" y="90" width="240" height="34" rx="8" fill="#3c8a55"/>
+<text x="860" y="113" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">Event</text>
+<text x="756" y="150" font-size="14" fill="#1f2a44" font-weight="bold">PK  EventId (int)</text>
+<text x="756" y="176" font-size="14" fill="#1f2a44">EventName (nvarchar)</text>
+<text x="756" y="202" font-size="14" fill="#1f2a44">EventDate (datetime)</text>
+<text x="756" y="228" font-size="14" fill="#1f2a44">Description (nvarchar)</text>
+<text x="756" y="254" font-size="14" fill="#1f2a44">FK  EventTypeId (int)</text>
+</g>
+
+<!-- EVENTTYPE -->
+<g>
+<rect x="740" y="360" width="240" height="120" rx="8" fill="#f3ecf9" stroke="#7a4fa3" stroke-width="2"/>
+<rect x="740" y="360" width="240" height="34" rx="8" fill="#7a4fa3"/>
+<text x="860" y="383" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">EventType (lookup)</text>
+<text x="756" y="420" font-size="14" fill="#1f2a44" font-weight="bold">PK  EventTypeId (int)</text>
+<text x="756" y="446" font-size="14" fill="#1f2a44">Name (nvarchar)</text>
+</g>
+
+<!-- Relationships -->
+<line x1="300" y1="240" x2="400" y2="270" stroke="#555" stroke-width="2"/>
+<text x="330" y="248" font-size="13" fill="#555">1 --- *</text>
+<line x1="740" y1="200" x2="640" y2="260" stroke="#555" stroke-width="2"/>
+<text x="662" y="228" font-size="13" fill="#555">1 --- *</text>
+<line x1="860" y1="290" x2="860" y2="360" stroke="#555" stroke-width="2"/>
+<text x="866" y="330" font-size="13" fill="#555">1 --- *</text>
+
+<text x="60" y="520" font-size="13" fill="#666">One Venue has many Bookings  |  One Event has many Bookings  |  One EventType classifies many Events</text>
+</svg>

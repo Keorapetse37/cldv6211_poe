@@ -1,0 +1,39 @@
+@model IEnumerable<EventEase.Models.Venue>
+@{ ViewData["Title"] = "Venues"; }
+
+<h1>Venues</h1>
+<p><a class="btn btn-primary" asp-action="Create">+ Create New Venue</a></p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search name or location" />
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Search</button></div>
+    <div class="col-auto"><a asp-action="Index" class="btn btn-outline-secondary">Clear</a></div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Image</th><th>Name</th><th>Location</th><th>Capacity</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                { <img src="@item.ImageUrl" alt="venue" style="height:50px;width:80px;object-fit:cover;border-radius:4px;" /> }
+                else { <span class="text-muted">No image</span> }
+            </td>
+            <td>@item.VenueName</td>
+            <td>@item.Location</td>
+            <td>@item.Capacity</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.VenueId" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.VenueId" class="btn btn-sm btn-outline-secondary">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.VenueId" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
